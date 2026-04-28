@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMI AI System · PRD by Sakshit Bhan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F2444;
+  --navy2: #1B3A6B;
+  --blue: #2563EB;
+  --blue2: #3B82F6;
+  --cyan: #06B6D4;
+  --ice: #EFF6FF;
+  --ink: #0F172A;
+  --slate: #475569;
+  --muted: #94A3B8;
+  --border: #E2E8F0;
+  --white: #FFFFFF;
+  --card: #FAFBFF;
+  --green: #059669;
+  --green-bg: #ECFDF5;
+  --orange: #D97706;
+  --orange-bg: #FFFBEB;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --gold: #F59E0B;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#F8FAFC;
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:0.1s; }
+.reveal-delay-2 { transition-delay:0.2s; }
+.reveal-delay-3 { transition-delay:0.3s; }
+.reveal-delay-4 { transition-delay:0.4s; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(15,36,68,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:0 48px; height:60px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-logo {
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
+  font-size:15px; color:white; letter-spacing:0.5px;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-dot { width:8px; height:8px; background:var(--cyan); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  color:rgba(255,255,255,0.5); text-decoration:none;
+  font-size:13px; font-weight:500; letter-spacing:0.3px;
+  transition:color 0.2s;
+}
+.nav-links a:hover { color:white; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  background:var(--navy);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:100px 80px 80px;
+  position:relative; overflow:hidden;
+}
+.hero-bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-orb1 {
+  position:absolute; top:-200px; right:-100px;
+  width:700px; height:700px; border-radius:50%;
+  background:radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-orb2 {
+  position:absolute; bottom:-200px; left:-100px;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-inner { max-width:1200px; margin:0 auto; width:100%; position:relative; }
+.hero-chip {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid rgba(6,182,212,0.4);
+  background:rgba(6,182,212,0.08);
+  color:var(--cyan); font-size:12px; font-weight:600;
+  letter-spacing:1.5px; text-transform:uppercase;
+  padding:6px 16px; border-radius:100px; margin-bottom:32px;
+}
+.hero-title {
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
+  font-size:clamp(32px,3.8vw,56px); line-height:1.0;
+  color:white; margin-bottom:24px; letter-spacing:-0.5px;
+}
+.hero-title .accent { color:var(--cyan); }
+.hero-title .light { color:rgba(255,255,255,0.35); }
+.hero-sub {
+  color:rgba(255,255,255,0.5); font-size:18px;
+  max-width:520px; margin-bottom:56px; line-height:1.7;
+}
+
+.hero-stats {
+  display:flex; gap:0;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px; overflow:hidden;
+  width:fit-content; flex-wrap:wrap;
+}
+.hero-stat {
+  padding:24px 32px; text-align:center;
+  border-right:1px solid rgba(255,255,255,0.06);
+  position:relative;
+}
+.hero-stat:last-child { border-right:none; }
+.hstat-label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.35); margin-bottom:8px; }
+.hstat-val { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:34px; color:white; line-height:1; white-space:nowrap; }
+.hstat-val.strike { color:var(--red); font-size:28px; white-space:nowrap; }
+.hstat-val.good { color:var(--cyan); }
+.hstat-after { font-size:11px; color:var(--cyan); margin-top:4px; }
+
+.hero-scroll {
+  position:absolute; bottom:40px; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.3); font-size:11px; letter-spacing:1px;
+}
+.scroll-line {
+  width:1px; height:48px;
+  background:linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+  animation:scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:0.3;transform:scaleY(0.5);transform-origin:top} }
+
+/* ── SECTION WRAPPER ── */
+.section-wrap { padding:100px 80px; max-width:1360px; margin:0 auto; }
+.section-tag { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--blue); font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.section-tag::before { content:''; display:block; width:24px; height:2px; background:var(--blue); border-radius:2px; }
+.section-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(26px,3vw,42px); color:var(--navy); line-height:1.1; letter-spacing:-0.3px; margin-bottom:16px; }
+.section-sub { color:var(--slate); font-size:17px; max-width:560px; margin-bottom:60px; }
+.dark-section { background:var(--navy); }
+.dark-section .section-title { color:white; }
+.dark-section .section-sub { color:rgba(255,255,255,0.5); }
+.dark-section .section-tag { color:var(--cyan); }
+.dark-section .section-tag::before { background:var(--cyan); }
+
+/* ── PROBLEM ── */
+.problem-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:60px; }
+.prob-card {
+  background:white; border-radius:20px;
+  padding:36px; border:1px solid var(--border);
+  position:relative; overflow:hidden;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.prob-card:hover { transform:translateY(-6px); box-shadow:0 24px 60px rgba(15,36,68,0.12); }
+.prob-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.prob-card.p1::before { background:linear-gradient(90deg,#DC2626,#F97316); }
+.prob-card.p2::before { background:linear-gradient(90deg,#D97706,#EAB308); }
+.prob-card.p3::before { background:linear-gradient(90deg,#7C3AED,#EC4899); }
+.prob-num {
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
+  font-size:64px; line-height:1; margin-bottom:16px;
+  opacity:0.08; color:var(--navy);
+}
+.prob-icon { font-size:36px; margin-bottom:16px; }
+.prob-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:20px; color:var(--navy); margin-bottom:10px; }
+.prob-desc { color:var(--slate); font-size:14px; line-height:1.7; }
+
+.tools-table {
+  background:white; border-radius:20px; overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 4px 24px rgba(15,36,68,0.06);
+}
+.tools-thead { background:var(--navy); }
+.tools-thead td { padding:14px 24px; color:rgba(255,255,255,0.7); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; }
+.tools-row { display:grid; grid-template-columns:180px 1fr 1fr; border-bottom:1px solid var(--border); transition:background 0.2s; }
+.tools-row:hover { background:#F8FAFC; }
+.tools-row:last-child { border-bottom:none; }
+.tools-thead-row { display:grid; grid-template-columns:180px 1fr 1fr; }
+.tc { padding:16px 24px; font-size:14px; border-right:1px solid var(--border); }
+.tc:last-child { border-right:none; }
+.tc-name { font-weight:600; color:var(--navy); }
+.tc-problem { color:var(--red); font-size:13px; }
+.tools-row:nth-child(even) .tc { background:#FAFBFF; }
+
+/* ── METRICS ── */
+.metrics-4col { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.metric-card {
+  background:white; border-radius:20px; padding:32px 24px;
+  border:1px solid var(--border); text-align:center;
+  position:relative; overflow:hidden;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.metric-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(15,36,68,0.1); }
+.metric-type {
+  font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  padding:4px 12px; border-radius:100px; margin-bottom:20px; display:inline-block;
+}
+.type-reduce { background:#FEE2E2; color:var(--red); }
+.type-new { background:var(--ice); color:var(--blue); }
+.metric-from {
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
+  font-size:24px; color:#CBD5E1;
+  text-decoration:line-through; text-decoration-color:var(--red);
+  text-decoration-thickness:2px; margin-bottom:8px;
+}
+.metric-arrow { font-size:28px; margin:8px 0; }
+.arrow-down { color:var(--red); }
+.arrow-new { color:var(--blue); font-size:20px; }
+.metric-to {
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;
+  font-size:36px; color:var(--navy); line-height:1; margin-bottom:12px;
+}
+.metric-name { font-size:13px; color:var(--slate); font-weight:500; }
+.metric-note { font-size:11px; color:var(--muted); margin-top:6px; font-style:italic; }
+.metric-bar { height:4px; background:var(--border); border-radius:2px; margin:16px 0 0; overflow:hidden; }
+.metric-bar-fill { height:100%; border-radius:2px; transition:width 1.5s cubic-bezier(.16,1,.3,1); }
+.fill-reduce { background:linear-gradient(90deg,var(--red),var(--orange)); }
+.fill-new { background:linear-gradient(90deg,var(--blue),var(--cyan)); }
+
+/* ── COMPARISON CHART ── */
+.compare-wrap {
+  display:grid; grid-template-columns:1fr 80px 1fr; gap:0;
+  align-items:stretch; margin-bottom:60px;
+}
+.compare-col {
+  background:white; border-radius:20px; padding:36px;
+  border:1px solid var(--border);
+}
+.compare-col.before { border-top:4px solid var(--red); }
+.compare-col.after { border-top:4px solid var(--green); }
+.compare-mid {
+  display:flex; align-items:center; justify-content:center;
+  font-size:32px; color:var(--slate);
+}
+.compare-header { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:1px; margin-bottom:20px; }
+.before .compare-header { color:var(--red); }
+.after .compare-header { color:var(--green); }
+.compare-item { display:flex; align-items:flex-start; gap:12px; margin-bottom:14px; font-size:14px; }
+.ci-icon { flex-shrink:0; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; margin-top:2px; }
+.ci-bad { background:#FEE2E2; color:var(--red); }
+.ci-good { background:var(--green-bg); color:var(--green); }
+.ci-text { color:var(--slate); }
+
+/* ── ARCHITECTURE ── */
+.arch-section { background:var(--navy); padding:100px 80px; }
+.arch-inner { max-width:1200px; margin:0 auto; }
+.arch-diagram {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px; padding:48px;
+}
+.coord-box {
+  background:linear-gradient(135deg, rgba(37,99,235,0.3), rgba(6,182,212,0.2));
+  border:1px solid rgba(6,182,212,0.4);
+  border-radius:18px; padding:24px 40px;
+  text-align:center; max-width:420px; margin:0 auto 16px;
+  position:relative;
+}
+.coord-box::after {
+  content:''; position:absolute;
+  inset:-1px; border-radius:18px;
+  background:linear-gradient(135deg,rgba(6,182,212,0.3),transparent);
+  z-index:-1; filter:blur(12px);
+}
+.coord-label { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:22px; color:white; }
+.coord-sub { font-size:12px; color:rgba(255,255,255,0.45); margin-top:4px; }
+.coord-tags { display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+.coord-tag { font-size:10px; background:rgba(6,182,212,0.15); color:var(--cyan); padding:3px 10px; border-radius:100px; border:1px solid rgba(6,182,212,0.3); }
+
+.arch-lines-wrap { display:flex; justify-content:center; gap:0; padding:0 10%; margin:0; }
+.arch-line-svg { width:100%; height:60px; }
+
+.agents-row { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:0; }
+.agent-tile {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px; padding:22px 14px; text-align:center;
+  cursor:default; transition:all 0.3s;
+  position:relative;
+}
+.agent-tile:hover {
+  background:rgba(255,255,255,0.08);
+  border-color:var(--cyan);
+  transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+.agent-tile-icon { font-size:32px; margin-bottom:12px; }
+.agent-tile-name { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px; color:white; margin-bottom:4px; }
+.agent-tile-role { font-size:11px; color:rgba(255,255,255,0.4); line-height:1.4; }
+.agent-tile-badge {
+  margin-top:12px; font-size:10px;
+  background:rgba(6,182,212,0.1); color:var(--cyan);
+  padding:3px 10px; border-radius:100px;
+  border:1px solid rgba(6,182,212,0.2); display:inline-block;
+}
+
+/* ── WORKFLOW ── */
+.workflow-timeline { position:relative; }
+.workflow-timeline::before {
+  content:''; position:absolute;
+  left:28px; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom, var(--blue), var(--cyan), transparent);
+}
+.wf-step {
+  display:flex; gap:28px; padding:0 0 32px 0;
+  position:relative;
+}
+.wf-dot {
+  width:56px; height:56px; flex-shrink:0;
+  background:var(--navy2); border:2px solid var(--border);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px;
+  color:white; position:relative; z-index:1;
+  transition:all 0.3s;
+}
+.wf-dot.human { background:var(--blue); border-color:var(--blue); box-shadow:0 0 20px rgba(37,99,235,0.4); }
+.wf-dot.ai { background:var(--navy); border-color:var(--cyan); }
+.wf-content {
+  flex:1; background:white; border:1px solid var(--border);
+  border-radius:16px; padding:22px 26px;
+  display:flex; justify-content:space-between; align-items:center;
+  transition:box-shadow 0.3s;
+}
+.wf-content:hover { box-shadow:0 8px 32px rgba(15,36,68,0.08); }
+.wf-content.human-step { border-left:3px solid var(--blue); }
+.wf-title { font-weight:600; color:var(--navy); font-size:15px; margin-bottom:3px; }
+.wf-desc { font-size:13px; color:var(--slate); }
+.wf-badge {
+  flex-shrink:0; padding:6px 14px; border-radius:100px;
+  font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+}
+.wf-badge.ai-badge { background:var(--ice); color:var(--blue); }
+.wf-badge.click-badge { background:var(--blue); color:white; }
+.wf-badge.hcp-badge { background:#F0FDF4; color:var(--green); }
+
+/* ── AGENTS GRID ── */
+.agents-6col { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.agent-card-full {
+  background:white; border-radius:20px; padding:28px;
+  border:1px solid var(--border);
+  transition:all 0.3s; position:relative; overflow:hidden;
+}
+.agent-card-full:hover { transform:translateY(-6px); box-shadow:0 24px 60px rgba(15,36,68,0.12); }
+.agent-card-full::before {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:3px;
+}
+.acf-1::before { background:linear-gradient(90deg,#1B3A6B,#2563EB); }
+.acf-2::before { background:linear-gradient(90deg,#2563EB,#06B6D4); }
+.acf-3::before { background:linear-gradient(90deg,#D97706,#F59E0B); }
+.acf-4::before { background:linear-gradient(90deg,#059669,#34D399); }
+.acf-5::before { background:linear-gradient(90deg,#7C3AED,#A78BFA); }
+.acf-6::before { background:linear-gradient(90deg,#06B6D4,#818CF8); }
+.acf-icon { font-size:32px; margin-bottom:12px; }
+.acf-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
+.acf-name { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:22px; color:var(--navy); }
+.acf-char { font-size:12px; color:var(--muted); font-style:italic; margin-top:2px; }
+.acf-replaces { font-size:11px; background:var(--ice); color:var(--blue); padding:4px 12px; border-radius:100px; font-weight:600; flex-shrink:0; }
+.acf-desc { font-size:14px; color:var(--slate); line-height:1.7; }
+.acf-features { margin-top:18px; display:flex; flex-direction:column; gap:6px; }
+.acf-feat { display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--slate); line-height:1.5; }
+.acf-feat::before { content:'→'; color:var(--blue); font-size:12px; flex-shrink:0; margin-top:2px; }
+
+/* ── CONFIDENCE ── */
+.conf-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.conf-card {
+  border-radius:20px; padding:36px; text-align:center;
+  position:relative; overflow:hidden;
+  transition:transform 0.3s;
+}
+.conf-card:hover { transform:scale(1.02); }
+.conf-card.g { background:var(--green-bg); border:2px solid rgba(5,150,105,0.3); }
+.conf-card.o { background:var(--orange-bg); border:2px solid rgba(217,119,6,0.3); }
+.conf-card.r { background:var(--red-bg); border:2px solid rgba(220,38,38,0.3); }
+.conf-ring {
+  width:80px; height:80px; border-radius:50%;
+  margin:0 auto 20px; display:flex; align-items:center; justify-content:center;
+  font-size:28px;
+}
+.g .conf-ring { background:rgba(5,150,105,0.2); box-shadow:0 0 30px rgba(5,150,105,0.2); }
+.o .conf-ring { background:rgba(217,119,6,0.2); box-shadow:0 0 30px rgba(217,119,6,0.2); }
+.r .conf-ring { background:rgba(220,38,38,0.2); box-shadow:0 0 30px rgba(220,38,38,0.2); }
+.conf-signal { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:22px; margin-bottom:6px; }
+.g .conf-signal { color:var(--green); }
+.o .conf-signal { color:var(--orange); }
+.r .conf-signal { color:var(--red); }
+.conf-pct { font-family:'JetBrains Mono',monospace; font-size:28px; color:var(--navy); font-weight:600; margin-bottom:12px; }
+.conf-action { font-size:14px; color:var(--slate); line-height:1.6; }
+
+/* ── RICE ── */
+.rice-formula-box {
+  background:var(--navy);
+  border-radius:16px; padding:24px 32px;
+  font-family:'JetBrains Mono',monospace;
+  color:white; text-align:center; margin-bottom:48px;
+  border:1px solid rgba(255,255,255,0.1);
+  font-size:16px;
+}
+.rf-label { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--muted); margin-bottom:10px; }
+.rf-eq span { color:var(--cyan); }
+.rf-eq .op { color:rgba(255,255,255,0.3); }
+.rf-legend { display:flex; gap:24px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+.rf-leg { font-size:11px; color:rgba(255,255,255,0.4); }
+.rf-leg strong { color:rgba(255,255,255,0.7); }
+
+.rice-agent-block { margin-bottom:48px; }
+.rice-agent-head {
+  display:flex; align-items:center; gap:16px;
+  margin-bottom:20px; padding-bottom:16px;
+  border-bottom:2px solid var(--ice);
+}
+.rah-icon { font-size:32px; }
+.rah-name { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:22px; color:var(--navy); }
+.rah-sub { font-size:13px; color:var(--muted); }
+
+.rice-tbl { width:100%; border-collapse:collapse; }
+.rice-tbl th {
+  background:var(--navy); color:rgba(255,255,255,0.7);
+  padding:12px 16px; text-align:left;
+  font-size:11px; text-transform:uppercase; letter-spacing:1px; font-weight:600;
+}
+.rice-tbl th:first-child { border-radius:10px 0 0 0; }
+.rice-tbl th:last-child { border-radius:0 10px 0 0; }
+.rice-tbl td { padding:14px 16px; border-bottom:1px solid var(--border); font-size:13px; vertical-align:middle; }
+.rice-tbl tr:last-child td { border-bottom:none; }
+.rice-tbl tr:nth-child(even) td { background:#FAFBFF; }
+.rice-tbl tr:hover td { background:#F0F7FF; }
+.rice-feat { font-weight:500; color:var(--navy); }
+.rice-num { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--slate); }
+.rice-score-wrap { min-width:100px; }
+.rice-score-val { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:18px; color:var(--navy); }
+.rice-bar { height:5px; background:var(--border); border-radius:3px; margin-top:5px; overflow:hidden; width:80px; }
+.rice-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--blue),var(--cyan)); transition:width 1.5s cubic-bezier(.16,1,.3,1); width:0; }
+.vbadge { display:inline-block; padding:4px 12px; border-radius:100px; font-size:11px; font-weight:700; letter-spacing:0.5px; }
+.v1b { background:#DBEAFE; color:#1D4ED8; }
+.v2b { background:#FEF3C7; color:#92400E; }
+.v3b { background:#F3F4F6; color:#6B7280; }
+
+/* ── ROADMAP ── */
+.roadmap-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.rm-col {
+  border-radius:20px; padding:36px;
+  position:relative; overflow:hidden;
+}
+.rm-col.v1 {
+  background:var(--navy);
+  box-shadow:0 24px 60px rgba(15,36,68,0.3);
+}
+.rm-col.v2 { background:white; border:2px solid rgba(217,119,6,0.3); }
+.rm-col.v3 { background:white; border:2px solid var(--border); }
+.rm-ver {
+  font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:52px;
+  line-height:1; margin-bottom:4px;
+}
+.v1 .rm-ver { color:var(--cyan); }
+.v2 .rm-ver { color:var(--orange); }
+.v3 .rm-ver { color:var(--muted); }
+.rm-title { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:24px; }
+.v1 .rm-title { color:rgba(255,255,255,0.4); }
+.v2 .rm-title { color:var(--orange); }
+.v3 .rm-title { color:var(--muted); }
+.rm-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; font-size:14px; }
+.v1 .rm-item { color:rgba(255,255,255,0.75); }
+.v2 .rm-item { color:var(--slate); }
+.v3 .rm-item { color:var(--muted); }
+.rm-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; margin-top:8px; }
+.v1 .rm-dot { background:var(--cyan); }
+.v2 .rm-dot { background:var(--orange); }
+.v3 .rm-dot { background:var(--muted); }
+.rm-glow { position:absolute; top:-80px; right:-80px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(6,182,212,0.15),transparent 70%); }
+
+/* ── RISKS ── */
+.risks-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.risk-card {
+  background:white; border-radius:20px; padding:32px;
+  border:1px solid var(--border);
+  transition:all 0.3s;
+}
+.risk-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(15,36,68,0.1); }
+.risk-icon { font-size:36px; margin-bottom:16px; }
+.risk-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:18px; color:var(--navy); margin-bottom:16px; }
+.risk-why { background:var(--red-bg); border-radius:10px; padding:12px 16px; font-size:13px; color:var(--red); margin-bottom:12px; line-height:1.6; }
+.risk-fix { background:var(--green-bg); border-radius:10px; padding:12px 16px; font-size:13px; color:var(--green); line-height:1.6; }
+.risk-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+
+/* ── SAFETY ── */
+.safety-2col { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.safety-item {
+  display:flex; align-items:flex-start; gap:16px;
+  background:white; border-radius:14px; padding:20px 24px;
+  border:1px solid var(--border);
+}
+.safety-icon-wrap {
+  width:40px; height:40px; border-radius:10px;
+  background:var(--ice); display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+}
+.safety-text { font-size:14px; color:var(--slate); line-height:1.6; }
+
+/* ── ACCEPTANCE ── */
+.ac-2col { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.ac-item {
+  display:flex; align-items:flex-start; gap:14px;
+  background:white; border-radius:14px; padding:18px 22px;
+  border:1px solid var(--border);
+}
+.ac-check {
+  width:28px; height:28px; background:var(--green-bg); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--green); font-size:13px; font-weight:700; flex-shrink:0;
+}
+.ac-text { font-size:14px; color:var(--slate); line-height:1.5; }
+
+/* ── GLOSSARY ── */
+.gloss-2col { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.gloss-item { background:white; border-radius:14px; padding:18px 22px; border:1px solid var(--border); }
+.gloss-term { font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:var(--blue); margin-bottom:4px; }
+.gloss-def { font-size:13px; color:var(--slate); line-height:1.5; }
+
+/* ── OOS ── */
+.oos-table { width:100%; border-collapse:collapse; }
+.oos-table th { background:var(--navy); color:rgba(255,255,255,0.65); padding:12px 20px; font-size:11px; text-transform:uppercase; letter-spacing:1px; text-align:left; }
+.oos-table th:first-child { border-radius:12px 0 0 0; }
+.oos-table th:last-child { border-radius:0 12px 0 0; }
+.oos-table td { padding:14px 20px; border-bottom:1px solid var(--border); font-size:14px; }
+.oos-table tr:last-child td { border-bottom:none; }
+.oos-table tr:nth-child(even) td { background:#FAFBFF; }
+.oos-name { font-weight:600; color:var(--navy); }
+
+/* ── DONUT CHART ── */
+.donut-wrap { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+.donut-svg { flex-shrink:0; }
+.donut-legend { display:flex; flex-direction:column; gap:12px; }
+.dl-item { display:flex; align-items:center; gap:10px; font-size:14px; }
+.dl-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+.dl-label { color:var(--slate); }
+.dl-pct { font-weight:700; color:var(--navy); margin-left:auto; font-family:'JetBrains Mono',monospace; }
+
+/* ── BAR CHART ── */
+.bar-chart { display:flex; flex-direction:column; gap:20px; }
+.bc-row { display:flex; flex-direction:column; gap:6px; }
+.bc-label { font-size:13px; color:rgba(255,255,255,0.5); }
+.bc-bar-wrap { width:100%; background:rgba(255,255,255,0.06); border-radius:8px; height:44px; overflow:visible; position:relative; display:flex; align-items:center; }
+.bc-bar { height:100%; border-radius:8px; display:flex; align-items:center; padding-left:16px; transition:width 1.5s cubic-bezier(.16,1,.3,1); width:0; min-width:0; }
+.bc-val { font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; color:white; white-space:nowrap; }
+.bc-vbadge { margin-left:auto; margin-right:12px; }
+
+/* ── FOOTER ── */
+.site-footer { background:var(--navy); color:rgba(255,255,255,0.4); text-align:center; padding:48px; }
+.site-footer strong { color:rgba(255,255,255,0.8); }
+.footer-line { margin-top:8px; font-size:13px; }
+
+/* ── ALT BG ── */
+.alt-bg { background:#F0F5FF; }
+.dark-alt { background:rgba(15,36,68,0.97); }
+
+/* ── UTIL ── */
+.mt-8 { margin-top:32px; }
+.mt-12 { margin-top:48px; }
+.card-wrapper { background:white; border-radius:20px; border:1px solid var(--border); overflow:hidden; }
+
+/* ── ANIMATED NUMBER ── */
+.anim-num { display:inline-block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><div class="nav-dot"></div> GMI AI System · PRD</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#rice">RICE</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#risks">Risks</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-chip">
+      <span>●</span> Product Requirements Document · v1.0 · April 2026
+    </div>
+    <h1 class="hero-title">
+      GMI <span class="accent">AI</span><br>
+      <span class="light">Automation</span><br>
+      System
+    </h1>
+    <p class="hero-sub">Toystack AI × Medical Affairs Division. Five AI agents, one coordinator, one screen. Built to turn a 5-hour manual grind into a 1-hour AI-assisted workflow.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hstat-label">Today</div>
+        <div class="hstat-val strike">5+ hrs</div>
+        <div class="hstat-after">per query</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hstat-label">Target</div>
+        <div class="hstat-val good">&lt;1 hr</div>
+        <div class="hstat-after">80% reduction</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hstat-label">Clicks Today</div>
+        <div class="hstat-val strike">30+</div>
+        <div class="hstat-after">across 5 tools</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hstat-label">Clicks Target</div>
+        <div class="hstat-val good">3</div>
+        <div class="hstat-after">one screen</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hstat-label">Agents</div>
+        <div class="hstat-val good">5</div>
+        <div class="hstat-after">in parallel</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div style="background:#F8FAFC;">
+<div class="section-wrap" id="summary">
+  <div class="section-tag reveal">Overview</div>
+  <h2 class="section-title reveal">Executive Summary</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:0;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div class="card-wrapper reveal reveal-delay-1" style="padding:32px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:12px;">The Situation Today</div>
+        <p style="color:var(--slate);line-height:1.8;font-size:15px;">The Medical Information team handles hundreds of queries every month from doctors and healthcare professionals, covering dosage, safety, side effects, and drug interactions. Every single one is handled by hand across five disconnected tools. A single response takes over 5 hours and most of that time is spent searching, not thinking.</p>
+      </div>
+      <div class="card-wrapper reveal reveal-delay-2" style="padding:32px;border-top:3px solid var(--blue);">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:12px;">What We Are Building</div>
+        <p style="color:var(--slate);line-height:1.8;font-size:15px;">Five AI agents, each with one specific job, all working in parallel under a central coordinator. The agents handle research and validation. The reviewer checks the draft, edits if needed, and gives the final sign-off. Nothing goes out without human approval. That is a hard rule, not a preference.</p>
+      </div>
+    </div>
+    <div class="card-wrapper reveal reveal-delay-3" style="padding:40px;background:var(--navy);display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);margin-bottom:28px;">Time Saved Per Query</div>
+      <div class="bar-chart" id="time-chart">
+        <div class="bc-row">
+          <div class="bc-label">Today (manual)</div>
+          <div class="bc-bar-wrap">
+            <div class="bc-bar" style="background:linear-gradient(90deg,#DC2626,#F97316);width:0" data-width="100%">
+              <span class="bc-val">5+ hours</span>
+            </div>
+          </div>
+        </div>
+        <div class="bc-row">
+          <div class="bc-label">V1 Target</div>
+          <div class="bc-bar-wrap">
+            <div class="bc-bar" style="background:linear-gradient(90deg,#059669,#34D399);width:0" data-width="20%">
+              <span class="bc-val" style="color:white;padding-left:8px;">Under 1 hr</span>
+            </div>
+          </div>
+        </div>
+        <div class="bc-row">
+          <div class="bc-label">Agent processing</div>
+          <div class="bc-bar-wrap">
+            <div class="bc-bar" style="background:linear-gradient(90deg,#2563EB,#06B6D4);width:0" data-width="5%">
+              <span class="bc-val" style="color:white;padding-left:8px;">3 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:24px;">
+          <div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:36px;color:var(--cyan);">80%</div><div style="font-size:12px;color:rgba(255,255,255,0.4);">Time reduction</div></div>
+          <div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:36px;color:white;">1</div><div style="font-size:12px;color:rgba(255,255,255,0.4);">Screen for everything</div></div>
+          <div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:36px;color:#4CAF50;">0</div><div style="font-size:12px;color:rgba(255,255,255,0.4);">Auto-sends without approval</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROBLEM -->
+<div class="alt-bg" id="problem">
+<div class="section-wrap">
+  <div class="section-tag reveal">The Problem</div>
+  <h2 class="section-title reveal">Three Layers of Pain</h2>
+  <p class="section-sub reveal">Each one compounds the one before it. Together they make the current process unsustainable.</p>
+  <div class="problem-3col">
+    <div class="prob-card p1 reveal reveal-delay-1">
+      <div class="prob-num">01</div>
+      <div class="prob-icon">⏳</div>
+      <div class="prob-title">Too Slow</div>
+      <div class="prob-desc">Reviewers switch between five separate tools constantly. That back and forth alone adds hours. A single response takes over 5 hours on average and most of it is just searching, not thinking.</div>
+    </div>
+    <div class="prob-card p2 reveal reveal-delay-2">
+      <div class="prob-num">02</div>
+      <div class="prob-icon">🔗</div>
+      <div class="prob-title">Disconnected</div>
+      <div class="prob-desc">None of the five tools communicate with each other. Conflicts go undetected. Past answers get missed. Inconsistencies slip through because no system is checking across all sources automatically.</div>
+    </div>
+    <div class="prob-card p3 reveal reveal-delay-3">
+      <div class="prob-num">03</div>
+      <div class="prob-icon">⚖️</div>
+      <div class="prob-title">High Stakes</div>
+      <div class="prob-desc">A wrong answer about a drug can seriously harm a patient. The legal exposure for a pharma company from incorrect medical information can run into the billions. This is not a typical customer service problem.</div>
+    </div>
+  </div>
+
+  <div class="reveal mt-8" style="margin-bottom:40px;">
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:20px;">Why the Response Format Is Not Optional</div>
+    <div class="card-wrapper" style="padding:28px 32px;border-left:4px solid var(--orange);">
+      <p style="color:var(--slate);font-size:15px;line-height:1.8;">Regulatory bodies require every medical information response to follow a Standard Response Document format with proper citations, an approval trail, and full documentation. A quick email does not satisfy this requirement and can get the company into serious regulatory trouble. The format is a legal requirement, not a style preference.</p>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:20px;">Current Tools and Where They Fall Short</div>
+    <div class="card-wrapper">
+      <div class="tools-thead-row tools-thead">
+        <div class="tc" style="color:rgba(255,255,255,0.6);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Tool</div>
+        <div class="tc" style="color:rgba(255,255,255,0.6);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Used For</div>
+        <div class="tc" style="color:rgba(255,255,255,0.6);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">The Real Problem</div>
+      </div>
+      <div class="tools-row"><div class="tc"><span class="tc-name">Atlassian CSM</span></div><div class="tc">Logging incoming queries</div><div class="tc tc-problem">Everything typed manually, no auto-sorting or priority flagging</div></div>
+      <div class="tools-row"><div class="tc"><span class="tc-name">Ovid</span></div><div class="tc">Finding published research</div><div class="tc tc-problem">Basic keyword search only, multiple manual attempts needed each time</div></div>
+      <div class="tools-row"><div class="tc"><span class="tc-name">Internal Databases</span></div><div class="tc">Accessing clinical documents</div><div class="tc tc-problem">Completely isolated, no cross-referencing with any other tool</div></div>
+      <div class="tools-row"><div class="tc"><span class="tc-name">Past Query System</span></div><div class="tc">Finding historical answers</div><div class="tc tc-problem">No smart matching, useful past answers frequently missed</div></div>
+      <div class="tools-row"><div class="tc"><span class="tc-name">Response Tool</span></div><div class="tc">Writing the final reply</div><div class="tc tc-problem">Assembled manually, errors only caught right at the end</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- GOALS AND METRICS -->
+<div style="background:#F8FAFC;" id="goals">
+<div class="section-wrap">
+  <div class="section-tag reveal">Goals and Metrics</div>
+  <h2 class="section-title reveal">Before vs After</h2>
+  <p class="section-sub reveal">What we are changing, and how we will know it worked.</p>
+
+  <div class="compare-wrap reveal" style="margin-bottom:48px;">
+    <div class="compare-col before">
+      <div class="compare-header">Today</div>
+      <div class="compare-item"><div class="ci-icon ci-bad">✕</div><div class="ci-text">Over 5 hours per query</div></div>
+      <div class="compare-item"><div class="ci-icon ci-bad">✕</div><div class="ci-text">30 or more clicks across 5 separate tools</div></div>
+      <div class="compare-item"><div class="ci-icon ci-bad">✕</div><div class="ci-text">No automatic conflict detection between sources</div></div>
+      <div class="compare-item"><div class="ci-icon ci-bad">✕</div><div class="ci-text">Audit trail depends on individual care</div></div>
+      <div class="compare-item"><div class="ci-icon ci-bad">✕</div><div class="ci-text">No query type classification</div></div>
+      <div class="compare-item"><div class="ci-icon ci-bad">✕</div><div class="ci-text">Five platforms, constant context switching</div></div>
+    </div>
+    <div class="compare-mid">→</div>
+    <div class="compare-col after">
+      <div class="compare-header">After V1</div>
+      <div class="compare-item"><div class="ci-icon ci-good">✓</div><div class="ci-text">Under 1 hour per query, 80% reduction</div></div>
+      <div class="compare-item"><div class="ci-icon ci-good">✓</div><div class="ci-text">3 clicks or fewer, one screen</div></div>
+      <div class="compare-item"><div class="ci-icon ci-good">✓</div><div class="ci-text">Automatic conflict detection and flagging</div></div>
+      <div class="compare-item"><div class="ci-icon ci-good">✓</div><div class="ci-text">Immutable audit log on every query automatically</div></div>
+      <div class="compare-item"><div class="ci-icon ci-good">✓</div><div class="ci-text">95% classification accuracy from Quickbo</div></div>
+      <div class="compare-item"><div class="ci-icon ci-good">✓</div><div class="ci-text">One coordinator, five agents, zero platform switching</div></div>
+    </div>
+  </div>
+
+  <div class="metrics-4col">
+    <div class="metric-card reveal reveal-delay-1">
+      <div class="metric-type type-reduce">Reducing</div>
+      <div class="metric-from">5+ hrs</div>
+      <div class="metric-arrow arrow-down">↓</div>
+      <div class="metric-to">&lt;1 hr</div>
+      <div class="metric-name">Response Time</div>
+      <div class="metric-note">80% reduction from today</div>
+      <div class="metric-bar"><div class="metric-bar-fill fill-reduce" data-width="20%"></div></div>
+    </div>
+    <div class="metric-card reveal reveal-delay-2">
+      <div class="metric-type type-reduce">Reducing</div>
+      <div class="metric-from">30+ clicks</div>
+      <div class="metric-arrow arrow-down">↓</div>
+      <div class="metric-to">3 clicks</div>
+      <div class="metric-name">Clicks to Send</div>
+      <div class="metric-note">From 5 tools to 1 screen</div>
+      <div class="metric-bar"><div class="metric-bar-fill fill-reduce" data-width="10%"></div></div>
+    </div>
+    <div class="metric-card reveal reveal-delay-3">
+      <div class="metric-type type-new">New Metric</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;font-style:italic;">Not tracked today</div>
+      <div class="metric-arrow arrow-new">+ introducing</div>
+      <div class="metric-to">&lt;3 min</div>
+      <div class="metric-name">Agent Processing Time</div>
+      <div class="metric-note">All 5 agents complete together</div>
+      <div class="metric-bar"><div class="metric-bar-fill fill-new" data-width="100%"></div></div>
+    </div>
+    <div class="metric-card reveal reveal-delay-4">
+      <div class="metric-type type-new">New Metric</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;font-style:italic;">Not tracked today</div>
+      <div class="metric-arrow arrow-new">+ introducing</div>
+      <div class="metric-to">95%</div>
+      <div class="metric-name">Classification Accuracy</div>
+      <div class="metric-note">Quickbo auto-sorts every query</div>
+      <div class="metric-bar"><div class="metric-bar-fill fill-new" data-width="95%"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="arch-section" id="solution">
+<div class="arch-inner">
+  <div class="section-tag reveal">Solution</div>
+  <h2 class="section-title reveal" style="color:white;">System Architecture</h2>
+  <p class="section-sub reveal">One coordinator. Five specialist agents. One screen for the reviewer. All six go live in V1 because none of them work properly without the others.</p>
+
+  <div class="arch-diagram reveal">
+    <!-- Coordinator -->
+    <div class="coord-box">
+      <div class="coord-label">Coordinator</div>
+      <div class="coord-sub">Central brain · Manages all agents · Single reviewer interface</div>
+      <div class="coord-tags">
+        <span class="coord-tag">Task Distribution</span>
+        <span class="coord-tag">Conflict Detection</span>
+        <span class="coord-tag">Audit Logs</span>
+        <span class="coord-tag">Approval Gate</span>
+      </div>
+    </div>
+
+    <!-- Connector SVG -->
+    <svg viewBox="0 0 1000 60" style="width:100%;height:60px;display:block;margin:0 auto;">
+      <line x1="500" y1="0" x2="100" y2="60" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="500" y1="0" x2="300" y2="60" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="500" y1="0" x2="500" y2="60" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="500" y1="0" x2="700" y2="60" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="500" y1="0" x2="900" y2="60" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+    </svg>
+
+    <div class="agents-row">
+      <div class="agent-tile reveal reveal-delay-1">
+        <div class="agent-tile-icon">⚡</div>
+        <div class="agent-tile-name">Quickbo</div>
+        <div class="agent-tile-role">Reads, classifies, and structures every incoming query</div>
+        <div class="agent-tile-badge">Atlassian CSM</div>
+      </div>
+      <div class="agent-tile reveal reveal-delay-2">
+        <div class="agent-tile-icon">🔍</div>
+        <div class="agent-tile-name">SearchGenie</div>
+        <div class="agent-tile-role">Searches published medical research semantically</div>
+        <div class="agent-tile-badge">Ovid Databases</div>
+      </div>
+      <div class="agent-tile reveal reveal-delay-3">
+        <div class="agent-tile-icon">🛡️</div>
+        <div class="agent-tile-name">RegulatoryHero</div>
+        <div class="agent-tile-role">Checks every document and draft for compliance</div>
+        <div class="agent-tile-badge">Internal DBs</div>
+      </div>
+      <div class="agent-tile reveal reveal-delay-4">
+        <div class="agent-tile-icon">📚</div>
+        <div class="agent-tile-name">OldMonk</div>
+        <div class="agent-tile-role">Searches all past answers with confidence scoring</div>
+        <div class="agent-tile-badge">Past Queries</div>
+      </div>
+      <div class="agent-tile reveal" style="transition-delay:0.5s">
+        <div class="agent-tile-icon">✅</div>
+        <div class="agent-tile-name">HangoverTab</div>
+        <div class="agent-tile-role">Assembles the final SRD and manages approval</div>
+        <div class="agent-tile-badge">Response Tool</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WORKFLOW -->
+<div style="background:#F8FAFC;" id="workflow">
+<div class="section-wrap">
+  <div class="section-tag reveal">How It Works</div>
+  <h2 class="section-title reveal">Query Resolution, Step by Step</h2>
+  <p class="section-sub reveal">From the moment a doctor sends a question to the moment the approved response goes out. Three human clicks, total.</p>
+  <div class="workflow-timeline">
+    <div class="wf-step reveal reveal-delay-1"><div class="wf-dot ai">1</div><div class="wf-content"><div><div class="wf-title">Query arrives</div><div class="wf-desc">A doctor sends a question through the existing channel. Nothing changes for them.</div></div><div class="wf-badge hcp-badge">HCP</div></div></div>
+    <div class="wf-step reveal reveal-delay-2"><div class="wf-dot ai">2</div><div class="wf-content"><div><div class="wf-title">Quickbo classifies it</div><div class="wf-desc">Reads the query automatically, identifies type and urgency, builds a clean structured card.</div></div><div class="wf-badge ai-badge">Quickbo</div></div></div>
+    <div class="wf-step reveal reveal-delay-3"><div class="wf-dot ai">3</div><div class="wf-content"><div><div class="wf-title">Coordinator fires all agents simultaneously</div><div class="wf-desc">Receives the card and sends tasks to all five agents at exactly the same time.</div></div><div class="wf-badge ai-badge">Coordinator</div></div></div>
+    <div class="wf-step reveal"><div class="wf-dot ai">4</div><div class="wf-content"><div><div class="wf-title">Agents retrieve and validate in parallel</div><div class="wf-desc">SearchGenie searches literature. OldMonk searches history. RegulatoryHero checks compliance. All simultaneously.</div></div><div class="wf-badge ai-badge">All Agents</div></div></div>
+    <div class="wf-step reveal"><div class="wf-dot ai">5</div><div class="wf-content"><div><div class="wf-title">Coordinator checks everything</div><div class="wf-desc">Compares all outputs, flags conflicts or gaps, surfaces issues clearly before the reviewer sees anything.</div></div><div class="wf-badge ai-badge">Coordinator</div></div></div>
+    <div class="wf-step reveal"><div class="wf-dot human">6</div><div class="wf-content human-step"><div><div class="wf-title">Reviewer resolves flagged items</div><div class="wf-desc">Opens the dashboard, checks any flagged conflicts, resolves disagreements between agents.</div></div><div class="wf-badge click-badge">Click 1</div></div></div>
+    <div class="wf-step reveal"><div class="wf-dot ai">7</div><div class="wf-content"><div><div class="wf-title">HangoverTab assembles the draft</div><div class="wf-desc">Pulls everything together into a properly formatted Standard Response Document.</div></div><div class="wf-badge ai-badge">HangoverTab</div></div></div>
+    <div class="wf-step reveal"><div class="wf-dot human">8</div><div class="wf-content human-step"><div><div class="wf-title">Reviewer reads and approves</div><div class="wf-desc">Reads the draft, makes any edits needed, and clicks Approve.</div></div><div class="wf-badge click-badge">Click 2</div></div></div>
+    <div class="wf-step reveal" style="padding-bottom:0;"><div class="wf-dot human">9</div><div class="wf-content human-step"><div><div class="wf-title">Response sent, everything logged</div><div class="wf-desc">Goes to the doctor. Full record logged permanently with reviewer identity and timestamp.</div></div><div class="wf-badge click-badge">Click 3</div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- AGENTS -->
+<div class="alt-bg" id="agents">
+<div class="section-wrap">
+  <div class="section-tag reveal">The Agents</div>
+  <h2 class="section-title reveal">Meet the Five Agents</h2>
+  <p class="section-sub reveal">Each one has a single job and a distinct personality. The coordinator sits above all of them.</p>
+  <div class="agents-6col">
+    <div class="agent-card-full acf-1 reveal reveal-delay-1">
+      <div class="acf-icon">⚡</div>
+      <div class="acf-header">
+        <div><div class="acf-name">Quickbo</div><div class="acf-char">Fast and no-nonsense</div></div>
+        <div class="acf-replaces">Atlassian CSM</div>
+      </div>
+      <div class="acf-desc">Reads every incoming query, works out what type it is and how urgent, then creates a clean structured card ready for the system to act on.</div>
+      <div class="acf-features">
+        <div class="acf-feat">Auto-pull from Atlassian CSM</div>
+        <div class="acf-feat">Classify query type automatically</div>
+        <div class="acf-feat">Set priority, build structured card</div>
+      </div>
+    </div>
+    <div class="agent-card-full acf-2 reveal reveal-delay-2">
+      <div class="acf-icon">🔍</div>
+      <div class="acf-header">
+        <div><div class="acf-name">SearchGenie</div><div class="acf-char">Curious and thorough</div></div>
+        <div class="acf-replaces">Ovid</div>
+      </div>
+      <div class="acf-desc">Searches published medical research using the actual meaning of the question, not just keywords. Gives the reviewer a quick summary or the full results.</div>
+      <div class="acf-features">
+        <div class="acf-feat">Semantic search of Ovid databases</div>
+        <div class="acf-feat">Summary or full report mode</div>
+        <div class="acf-feat">Daily literature digest (V2)</div>
+      </div>
+    </div>
+    <div class="agent-card-full acf-3 reveal reveal-delay-3">
+      <div class="acf-icon">🛡️</div>
+      <div class="acf-header">
+        <div><div class="acf-name">RegulatoryHero</div><div class="acf-char">Detail oriented, careful</div></div>
+        <div class="acf-replaces">Internal DBs</div>
+      </div>
+      <div class="acf-desc">Checks every document and every draft against the company's compliance rules. Flags what is wrong. Blocks anything that should not move forward.</div>
+      <div class="acf-features">
+        <div class="acf-feat">Compliance check on every document</div>
+        <div class="acf-feat">Green / orange / red health report</div>
+        <div class="acf-feat">Block processing on failures</div>
+      </div>
+    </div>
+    <div class="agent-card-full acf-4 reveal reveal-delay-1">
+      <div class="acf-icon">📚</div>
+      <div class="acf-header">
+        <div><div class="acf-name">OldMonk</div><div class="acf-char">Wise and measured</div></div>
+        <div class="acf-replaces">Past Queries</div>
+      </div>
+      <div class="acf-desc">Searches everything the team has ever answered and every internal document. Tells the reviewer exactly how confident it is in what it found using a clear colour signal.</div>
+      <div class="acf-features">
+        <div class="acf-feat">Semantic search past queries</div>
+        <div class="acf-feat">Confidence scoring (G / O / R)</div>
+        <div class="acf-feat">Draft for completely new queries</div>
+      </div>
+    </div>
+    <div class="agent-card-full acf-5 reveal reveal-delay-2">
+      <div class="acf-icon">✅</div>
+      <div class="acf-header">
+        <div><div class="acf-name">HangoverTab</div><div class="acf-char">Reliable finisher</div></div>
+        <div class="acf-replaces">Response Tool</div>
+      </div>
+      <div class="acf-desc">Takes everything the other agents found, puts it together into a properly formatted response document, and manages the entire approval and sending workflow.</div>
+      <div class="acf-features">
+        <div class="acf-feat">Assemble SRD in required format</div>
+        <div class="acf-feat">Pre-approval summary</div>
+        <div class="acf-feat">Enforce approval gate always</div>
+      </div>
+    </div>
+    <div class="agent-card-full acf-6 reveal reveal-delay-3">
+      <div class="acf-icon">🧠</div>
+      <div class="acf-header">
+        <div><div class="acf-name">Coordinator</div><div class="acf-char">The one running the show</div></div>
+        <div class="acf-replaces">Central Layer</div>
+      </div>
+      <div class="acf-desc">Manages all five agents, distributes tasks in parallel, detects conflicts, surfaces issues to the reviewer, and maintains the permanent audit log.</div>
+      <div class="acf-features">
+        <div class="acf-feat">Single reviewer dashboard</div>
+        <div class="acf-feat">Parallel task distribution</div>
+        <div class="acf-feat">Immutable audit log</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIDENCE -->
+  <div class="mt-12">
+    <div class="section-tag reveal" style="margin-bottom:10px;">OldMonk</div>
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:28px;color:var(--navy);margin-bottom:8px;" class="reveal">Confidence Signals</div>
+    <p style="color:var(--slate);font-size:15px;margin-bottom:32px;" class="reveal">Three signals that tell the reviewer exactly how much weight to give each piece of retrieved information.</p>
+    <div class="conf-3col">
+      <div class="conf-card g reveal reveal-delay-1">
+        <div class="conf-ring">🟢</div>
+        <div class="conf-signal">GREEN</div>
+        <div class="conf-pct">Over 90%</div>
+        <div class="conf-action">Good to use as is. No need to dig further into the source.</div>
+      </div>
+      <div class="conf-card o reveal reveal-delay-2">
+        <div class="conf-ring">🟡</div>
+        <div class="conf-signal">ORANGE</div>
+        <div class="conf-pct">60 to 90%</div>
+        <div class="conf-action">Worth a quick look at the source before using it in the draft.</div>
+      </div>
+      <div class="conf-card r reveal reveal-delay-3">
+        <div class="conf-ring">🔴</div>
+        <div class="conf-signal">RED</div>
+        <div class="conf-pct">Under 60%</div>
+        <div class="conf-action">Do not use without passing it to the manager first.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY -->
+  <div class="mt-12">
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:28px;color:var(--navy);margin-bottom:24px;" class="reveal">Safety Rules</div>
+    <div class="safety-2col">
+      <div class="safety-item reveal reveal-delay-1"><div class="safety-icon-wrap">🔒</div><div class="safety-text">No response goes out without the reviewer clicking Approve. There is no way around this, ever.</div></div>
+      <div class="safety-item reveal reveal-delay-2"><div class="safety-icon-wrap">⚖️</div><div class="safety-text">The system never resolves a conflict automatically. That decision always belongs to the reviewer.</div></div>
+      <div class="safety-item reveal reveal-delay-3"><div class="safety-icon-wrap">🚨</div><div class="safety-text">Any red-confidence result goes straight to the manager before it can be included in any draft.</div></div>
+      <div class="safety-item reveal reveal-delay-4"><div class="safety-icon-wrap">🚫</div><div class="safety-text">Documents that fail the compliance check are blocked from processing until all issues are fixed.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RICE -->
+<div style="background:#F8FAFC;" id="rice">
+<div class="section-wrap">
+  <div class="section-tag reveal">Prioritisation</div>
+  <h2 class="section-title reveal">RICE Framework</h2>
+  <p class="section-sub reveal">How we decided what to build in which version, with the calculation shown for every feature.</p>
+
+  <div class="rice-formula-box reveal">
+    <div class="rf-label">The Formula</div>
+    <div class="rf-eq" style="font-size:18px;">Score = ( <span>Reach</span> <span class="op">×</span> <span>Impact</span> <span class="op">×</span> <span>Confidence%</span> ) <span class="op">/</span> <span>Effort (weeks)</span></div>
+    <div class="rf-legend">
+      <div class="rf-leg"><strong>Reach</strong> = queries/month (~500 total)</div>
+      <div class="rf-leg"><strong>Impact</strong> = 1 low / 2 medium / 3 high</div>
+      <div class="rf-leg"><strong>Confidence</strong> = how sure we are</div>
+      <div class="rf-leg"><strong>Effort</strong> = weeks to build</div>
+      <div class="rf-leg"><strong>Higher score</strong> = build first</div>
+    </div>
+  </div>
+
+  <!-- RICE per agent -->
+  <div id="rice-blocks">
+  <!-- Coordinator -->
+  <div class="rice-agent-block reveal">
+    <div class="rice-agent-head"><span class="rah-icon">🧠</span><div><div class="rah-name">Coordinator</div><div class="rah-sub">Central layer managing all agents and the single reviewer interface</div></div></div>
+    <table class="rice-tbl">
+      <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th><th>Version</th></tr>
+      <tr><td class="rice-feat">Immutable audit log for every action</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">100%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">500</div><div class="rice-bar"><div class="rice-bar-fill" data-w="33"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Single reviewer dashboard</td><td class="rice-num">500</td><td class="rice-num">3</td><td class="rice-num">90%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">450</div><div class="rice-bar"><div class="rice-bar-fill" data-w="30"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Send tasks to all agents in parallel</td><td class="rice-num">500</td><td class="rice-num">3</td><td class="rice-num">90%</td><td class="rice-num">4 wks</td><td><div class="rice-score-val">337</div><div class="rice-bar"><div class="rice-bar-fill" data-w="22"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Conflict detection and flagging</td><td class="rice-num">300</td><td class="rice-num">3</td><td class="rice-num">80%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">240</div><div class="rice-bar"><div class="rice-bar-fill" data-w="16"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Manager performance dashboard</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">80%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">267</div><div class="rice-bar"><div class="rice-bar-fill" data-w="18"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Predictive query routing</td><td class="rice-num">400</td><td class="rice-num">2</td><td class="rice-num">60%</td><td class="rice-num">4 wks</td><td><div class="rice-score-val">120</div><div class="rice-bar"><div class="rice-bar-fill" data-w="8"></div></div></td><td><span class="vbadge v3b">V3</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Quickbo -->
+  <div class="rice-agent-block reveal">
+    <div class="rice-agent-head"><span class="rah-icon">⚡</span><div><div class="rah-name">Quickbo</div><div class="rah-sub">Entry point. Without it, no agent has structured data to work with.</div></div></div>
+    <table class="rice-tbl">
+      <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th><th>Version</th></tr>
+      <tr><td class="rice-feat">Auto-pull queries from Atlassian CSM</td><td class="rice-num">500</td><td class="rice-num">3</td><td class="rice-num">100%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">1500</div><div class="rice-bar"><div class="rice-bar-fill" data-w="100"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Set priority and build structured card</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">90%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">900</div><div class="rice-bar"><div class="rice-bar-fill" data-w="60"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Classify query type automatically</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">80%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">800</div><div class="rice-bar"><div class="rice-bar-fill" data-w="53"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Smart priority prediction</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">60%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">200</div><div class="rice-bar"><div class="rice-bar-fill" data-w="13"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Multi-channel intake beyond Atlassian</td><td class="rice-num">200</td><td class="rice-num">1</td><td class="rice-num">50%</td><td class="rice-num">4 wks</td><td><div class="rice-score-val">25</div><div class="rice-bar"><div class="rice-bar-fill" data-w="2"></div></div></td><td><span class="vbadge v3b">V3</span></td></tr>
+    </table>
+  </div>
+
+  <!-- SearchGenie -->
+  <div class="rice-agent-block reveal">
+    <div class="rice-agent-head"><span class="rah-icon">🔍</span><div><div class="rah-name">SearchGenie</div><div class="rah-sub">Handles all external literature search. Removes the most repetitive manual work.</div></div></div>
+    <table class="rice-tbl">
+      <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th><th>Version</th></tr>
+      <tr><td class="rice-feat">Summary or full report mode</td><td class="rice-num">400</td><td class="rice-num">2</td><td class="rice-num">90%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">720</div><div class="rice-bar"><div class="rice-bar-fill" data-w="48"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Semantic search of Ovid databases</td><td class="rice-num">400</td><td class="rice-num">3</td><td class="rice-num">80%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">320</div><div class="rice-bar"><div class="rice-bar-fill" data-w="21"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Flag new research contradicting past responses</td><td class="rice-num">150</td><td class="rice-num">3</td><td class="rice-num">70%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">157</div><div class="rice-bar"><div class="rice-bar-fill" data-w="10"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Daily literature digest by therapy area</td><td class="rice-num">100</td><td class="rice-num">1</td><td class="rice-num">80%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">40</div><div class="rice-bar"><div class="rice-bar-fill" data-w="3"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Search databases beyond Ovid</td><td class="rice-num">200</td><td class="rice-num">2</td><td class="rice-num">50%</td><td class="rice-num">5 wks</td><td><div class="rice-score-val">40</div><div class="rice-bar"><div class="rice-bar-fill" data-w="3"></div></div></td><td><span class="vbadge v3b">V3</span></td></tr>
+    </table>
+  </div>
+
+  <!-- RegulatoryHero -->
+  <div class="rice-agent-block reveal">
+    <div class="rice-agent-head"><span class="rah-icon">🛡️</span><div><div class="rah-name">RegulatoryHero</div><div class="rah-sub">The compliance gate. Nothing moves forward unless it meets the required standard.</div></div></div>
+    <table class="rice-tbl">
+      <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th><th>Version</th></tr>
+      <tr><td class="rice-feat">Compliance check on every incoming document</td><td class="rice-num">500</td><td class="rice-num">3</td><td class="rice-num">90%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">675</div><div class="rice-bar"><div class="rice-bar-fill" data-w="45"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Block processing when documents have red items</td><td class="rice-num">200</td><td class="rice-num">3</td><td class="rice-num">100%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">600</div><div class="rice-bar"><div class="rice-bar-fill" data-w="40"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Green, orange, red health report</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">90%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">450</div><div class="rice-bar"><div class="rice-bar-fill" data-w="30"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">One-click restructuring with reviewer confirmation</td><td class="rice-num">150</td><td class="rice-num">2</td><td class="rice-num">80%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">120</div><div class="rice-bar"><div class="rice-bar-fill" data-w="8"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Auto-update compliance rules when regulations change</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">60%</td><td class="rice-num">4 wks</td><td><div class="rice-score-val">150</div><div class="rice-bar"><div class="rice-bar-fill" data-w="10"></div></div></td><td><span class="vbadge v3b">V3</span></td></tr>
+    </table>
+  </div>
+
+  <!-- OldMonk -->
+  <div class="rice-agent-block reveal">
+    <div class="rice-agent-head"><span class="rah-icon">📚</span><div><div class="rah-name">OldMonk</div><div class="rah-sub">The memory of the system. Searches all past answers with confidence scoring.</div></div></div>
+    <table class="rice-tbl">
+      <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th><th>Version</th></tr>
+      <tr><td class="rice-feat">Confidence scoring on every retrieved result</td><td class="rice-num">400</td><td class="rice-num">2</td><td class="rice-num">90%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">360</div><div class="rice-bar"><div class="rice-bar-fill" data-w="24"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Semantic search across all past queries</td><td class="rice-num">400</td><td class="rice-num">3</td><td class="rice-num">80%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">320</div><div class="rice-bar"><div class="rice-bar-fill" data-w="21"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Generate draft for completely new queries</td><td class="rice-num">150</td><td class="rice-num">3</td><td class="rice-num">70%</td><td class="rice-num">4 wks</td><td><div class="rice-score-val">79</div><div class="rice-bar"><div class="rice-bar-fill" data-w="5"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Continuous learning from approved responses</td><td class="rice-num">400</td><td class="rice-num">2</td><td class="rice-num">70%</td><td class="rice-num">3 wks</td><td><div class="rice-score-val">187</div><div class="rice-bar"><div class="rice-bar-fill" data-w="12"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Cross-company shared knowledge base</td><td class="rice-num">200</td><td class="rice-num">2</td><td class="rice-num">40%</td><td class="rice-num">6 wks</td><td><div class="rice-score-val">27</div><div class="rice-bar"><div class="rice-bar-fill" data-w="2"></div></div></td><td><span class="vbadge v3b">V3</span></td></tr>
+    </table>
+  </div>
+
+  <!-- HangoverTab -->
+  <div class="rice-agent-block reveal">
+    <div class="rice-agent-head"><span class="rah-icon">✅</span><div><div class="rah-name">HangoverTab</div><div class="rah-sub">The finishing agent. Assembles outputs, manages approval, handles sending.</div></div></div>
+    <table class="rice-tbl">
+      <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th><th>Version</th></tr>
+      <tr><td class="rice-feat">Enforce approval gate before sending anything</td><td class="rice-num">500</td><td class="rice-num">3</td><td class="rice-num">100%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">1500</div><div class="rice-bar"><div class="rice-bar-fill" data-w="100"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Pre-approval summary showing sources and confidence</td><td class="rice-num">500</td><td class="rice-num">2</td><td class="rice-num">90%</td><td class="rice-num">1 wk</td><td><div class="rice-score-val">900</div><div class="rice-bar"><div class="rice-bar-fill" data-w="60"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Assemble final response in SRD format</td><td class="rice-num">500</td><td class="rice-num">3</td><td class="rice-num">90%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">675</div><div class="rice-bar"><div class="rice-bar-fill" data-w="45"></div></div></td><td><span class="vbadge v1b">V1</span></td></tr>
+      <tr><td class="rice-feat">Multi-format export for responses</td><td class="rice-num">200</td><td class="rice-num">1</td><td class="rice-num">80%</td><td class="rice-num">2 wks</td><td><div class="rice-score-val">80</div><div class="rice-bar"><div class="rice-bar-fill" data-w="5"></div></div></td><td><span class="vbadge v2b">V2</span></td></tr>
+      <tr><td class="rice-feat">Smart template learning from approved responses</td><td class="rice-num">300</td><td class="rice-num">2</td><td class="rice-num">50%</td><td class="rice-num">5 wks</td><td><div class="rice-score-val">60</div><div class="rice-bar"><div class="rice-bar-fill" data-w="4"></div></div></td><td><span class="vbadge v3b">V3</span></td></tr>
+    </table>
+  </div>
+  </div>
+</div>
+</div>
+
+<!-- ROADMAP -->
+<div class="dark-alt" id="roadmap">
+<div class="section-wrap">
+  <div class="section-tag reveal" style="color:var(--cyan);"><span style="background:var(--cyan)"></span>Versioning</div>
+  <h2 class="section-title reveal" style="color:white;">Version Roadmap</h2>
+  <p class="section-sub reveal" style="color:rgba(255,255,255,0.45);">All six agents launch in V1 because the system only works when they are all present. V2 and V3 add depth on top of a working foundation.</p>
+  <div class="roadmap-3col">
+    <div class="rm-col v1 reveal reveal-delay-1">
+      <div class="rm-glow"></div>
+      <div class="rm-ver">V1</div>
+      <div class="rm-title">Core System · Now</div>
+      <div class="rm-item"><div class="rm-dot"></div>Coordinator and single dashboard</div>
+      <div class="rm-item"><div class="rm-dot"></div>Quickbo query intake and classification</div>
+      <div class="rm-item"><div class="rm-dot"></div>SearchGenie semantic literature search</div>
+      <div class="rm-item"><div class="rm-dot"></div>RegulatoryHero compliance checking</div>
+      <div class="rm-item"><div class="rm-dot"></div>OldMonk historical search with confidence</div>
+      <div class="rm-item"><div class="rm-dot"></div>HangoverTab SRD assembly and approval gate</div>
+      <div class="rm-item"><div class="rm-dot"></div>Immutable audit log on every query</div>
+    </div>
+    <div class="rm-col v2 reveal reveal-delay-2">
+      <div class="rm-ver">V2</div>
+      <div class="rm-title">Depth Features · Next</div>
+      <div class="rm-item"><div class="rm-dot"></div>Manager performance dashboard</div>
+      <div class="rm-item"><div class="rm-dot"></div>Smart priority prediction from patterns</div>
+      <div class="rm-item"><div class="rm-dot"></div>Daily literature digest by therapy area</div>
+      <div class="rm-item"><div class="rm-dot"></div>Contradiction flagging for new research</div>
+      <div class="rm-item"><div class="rm-dot"></div>One-click document restructuring</div>
+      <div class="rm-item"><div class="rm-dot"></div>Continuous learning from approved responses</div>
+      <div class="rm-item"><div class="rm-dot"></div>Multi-format response export</div>
+    </div>
+    <div class="rm-col v3 reveal reveal-delay-3">
+      <div class="rm-ver">V3</div>
+      <div class="rm-title">Advanced · Later</div>
+      <div class="rm-item"><div class="rm-dot"></div>Predictive query routing by complexity</div>
+      <div class="rm-item"><div class="rm-dot"></div>Multi-channel intake beyond Atlassian</div>
+      <div class="rm-item"><div class="rm-dot"></div>Search databases beyond Ovid</div>
+      <div class="rm-item"><div class="rm-dot"></div>Auto-updating compliance rules</div>
+      <div class="rm-item"><div class="rm-dot"></div>Cross-company shared knowledge base</div>
+      <div class="rm-item"><div class="rm-dot"></div>Smart template learning from approvals</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RISKS -->
+<div style="background:#F8FAFC;" id="risks">
+<div class="section-wrap">
+  <div class="section-tag reveal">Risks</div>
+  <h2 class="section-title reveal">Risks and How We Handle Them</h2>
+  <p class="section-sub reveal">Three risks worth taking seriously, and the design decisions that address each one.</p>
+  <div class="risks-3col">
+    <div class="risk-card reveal reveal-delay-1">
+      <div class="risk-icon">🤖</div>
+      <div class="risk-title">AI Errors</div>
+      <div class="risk-why"><div class="risk-label">Why It Matters</div>A wrong answer in this domain can harm patients and expose the company to serious legal risk.</div>
+      <div class="risk-fix"><div class="risk-label">How We Handle It</div>Every agent output is validated by the coordinator before the reviewer sees it. Red-confidence results escalate to the manager automatically.</div>
+    </div>
+    <div class="risk-card reveal reveal-delay-2">
+      <div class="risk-icon">👤</div>
+      <div class="risk-title">Team Resistance</div>
+      <div class="risk-why"><div class="risk-label">Why It Matters</div>If reviewers keep doing things manually, every efficiency gain disappears and the investment is wasted.</div>
+      <div class="risk-fix"><div class="risk-label">How We Handle It</div>Even manually written responses must pass through the same compliance checks before sending. The system is the only path to dispatch.</div>
+    </div>
+    <div class="risk-card reveal reveal-delay-3">
+      <div class="risk-icon">📁</div>
+      <div class="risk-title">Poor Data Quality</div>
+      <div class="risk-why"><div class="risk-label">Why It Matters</div>Agents are only as good as the data they work with. Bad documents produce unreliable outputs.</div>
+      <div class="risk-fix"><div class="risk-label">How We Handle It</div>Every document is checked for completeness on intake. Processing is blocked until issues are resolved by the reviewer.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- OUT OF SCOPE -->
+<div class="alt-bg">
+<div class="section-wrap">
+  <div class="section-tag reveal">Boundaries</div>
+  <h2 class="section-title reveal">Out of Scope</h2>
+  <p class="section-sub reveal">Things people might reasonably expect, left out deliberately, each with a clear reason.</p>
+  <div class="card-wrapper reveal" style="overflow:hidden;">
+    <table class="oos-table">
+      <tr><th>Not Building This</th><th>Why Not</th><th>Planned For</th></tr>
+      <tr><td><span class="oos-name">Doctor submission portal</span></td><td>New external surface with security and access control requirements not relevant to core workflow</td><td><span class="vbadge v1b" style="background:#DBEAFE;color:#1D4ED8;">V2</span></td></tr>
+      <tr><td><span class="oos-name">Multi-language support</span></td><td>Each language needs its own compliance rules and validation logic, meaningful extra work</td><td><span class="vbadge v1b" style="background:#DBEAFE;color:#1D4ED8;">V2</span></td></tr>
+      <tr><td><span class="oos-name">Fully automated responses</span></td><td>Regulatory requirements and lack of accuracy track record make this a non-starter right now</td><td style="font-size:13px;color:var(--muted);">After 12 months live</td></tr>
+      <tr><td><span class="oos-name">External integrations (EHR etc.)</span></td><td>Each connection needs its own security approval, sometimes a separate regulatory sign-off</td><td><span class="vbadge" style="background:#F3F4F6;color:#6B7280;">V3</span></td></tr>
+      <tr><td><span class="oos-name">Mobile application</span></td><td>Reviewers work at desks. Complexity not worth it at this stage.</td><td><span class="vbadge v1b" style="background:#DBEAFE;color:#1D4ED8;">V2</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ACCEPTANCE -->
+<div style="background:#F8FAFC;">
+<div class="section-wrap">
+  <div class="section-tag reveal">Go-Live</div>
+  <h2 class="section-title reveal">Acceptance Criteria</h2>
+  <p class="section-sub reveal">What needs to be true before the system is considered ready to launch.</p>
+  <div class="ac-2col">
+    <div class="ac-item reveal reveal-delay-1"><div class="ac-check">✓</div><div class="ac-text">All five agents finish processing within 3 minutes of a query arriving</div></div>
+    <div class="ac-item reveal reveal-delay-2"><div class="ac-check">✓</div><div class="ac-text">The approval step is enforced on every response with no way to bypass it</div></div>
+    <div class="ac-item reveal reveal-delay-3"><div class="ac-check">✓</div><div class="ac-text">When agents disagree, both findings appear clearly and no automatic resolution happens</div></div>
+    <div class="ac-item reveal reveal-delay-4"><div class="ac-check">✓</div><div class="ac-text">Activity records for every query kept and accessible for at least 7 years</div></div>
+    <div class="ac-item reveal reveal-delay-1"><div class="ac-check">✓</div><div class="ac-text">System handles 500 simultaneous queries without meaningful performance drop</div></div>
+    <div class="ac-item reveal reveal-delay-2"><div class="ac-check">✓</div><div class="ac-text">OldMonk green-confidence results accepted without changes at least 88% of the time</div></div>
+    <div class="ac-item reveal reveal-delay-3"><div class="ac-check">✓</div><div class="ac-text">Quickbo correctly classifies query types at 95% accuracy on monthly checks</div></div>
+    <div class="ac-item reveal reveal-delay-4"><div class="ac-check">✓</div><div class="ac-text">System uptime of 99.5% or higher during working hours</div></div>
+  </div>
+</div>
+</div>
+
+<!-- GLOSSARY -->
+<div class="alt-bg">
+<div class="section-wrap">
+  <div class="section-tag reveal">Reference</div>
+  <h2 class="section-title reveal">Glossary</h2>
+  <p class="section-sub reveal">Quick reference for anyone not deep in the day-to-day of this project.</p>
+  <div class="gloss-2col">
+    <div class="gloss-item reveal reveal-delay-1"><div class="gloss-term">GMI Team</div><div class="gloss-def">The Medical Information team handling incoming questions from doctors about medicines and treatments</div></div>
+    <div class="gloss-item reveal reveal-delay-2"><div class="gloss-term">Reviewer</div><div class="gloss-def">The team member who checks the AI-generated draft and gives final approval before it goes out</div></div>
+    <div class="gloss-item reveal reveal-delay-3"><div class="gloss-term">SRD</div><div class="gloss-def">Standard Response Document. The specific format regulators require for every answer sent to a doctor</div></div>
+    <div class="gloss-item reveal reveal-delay-4"><div class="gloss-term">Coordinator</div><div class="gloss-def">The central layer managing all five agents, checking outputs, and maintaining the activity record</div></div>
+    <div class="gloss-item reveal reveal-delay-1"><div class="gloss-term">Confidence Level</div><div class="gloss-def">Green, Orange, or Red signal from OldMonk showing how reliable a piece of retrieved information is</div></div>
+    <div class="gloss-item reveal reveal-delay-2"><div class="gloss-term">Activity Record</div><div class="gloss-def">Permanent log of every action, decision, and approval. Cannot be edited or deleted.</div></div>
+    <div class="gloss-item reveal reveal-delay-3"><div class="gloss-term">Approval Gate</div><div class="gloss-def">The mandatory step where a reviewer must actively approve before any response is sent</div></div>
+    <div class="gloss-item reveal reveal-delay-4"><div class="gloss-term">RICE</div><div class="gloss-def">Prioritisation method: (Reach x Impact x Confidence) / Effort. Higher score means build it first.</div></div>
+    <div class="gloss-item reveal reveal-delay-1"><div class="gloss-term">V1 / V2 / V3</div><div class="gloss-def">Version labels. V1 is the core working system. V2 adds depth. V3 adds advanced capabilities.</div></div>
+    <div class="gloss-item reveal reveal-delay-2"><div class="gloss-term">Human-in-the-Loop</div><div class="gloss-def">A hard rule meaning a human must review and approve before any response can be sent out</div></div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="site-footer">
+  <div style="font-size:20px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:white;margin-bottom:8px;">GMI AI Automation System</div>
+  <div class="footer-line">Product Requirements Document · v1.0 · April 2026</div>
+  <div class="footer-line" style="margin-top:4px;">Prepared by <strong>Sakshit Bhan, Product Manager</strong> · Toystack AI × Medical Affairs Division</div>
+</div>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate bars when visible
+      e.target.querySelectorAll('.rice-bar-fill[data-w]').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 300);
+      });
+      e.target.querySelectorAll('.bc-bar[data-width]').forEach(bar => {
+        setTimeout(() => {
+          bar.style.width = bar.dataset.width;
+          // Show value outside bar if bar is very narrow
+          const pct = parseFloat(bar.dataset.width);
+          if (pct < 15) {
+            const val = bar.querySelector('.bc-val');
+            if (val) {
+              val.style.position = 'absolute';
+              val.style.left = (pct + 1) + '%';
+              val.style.color = 'rgba(255,255,255,0.7)';
+            }
+          }
+        }, 400);
+      });
+      e.target.querySelectorAll('.metric-bar-fill[data-width]').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.width; }, 500);
+      });
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── ANIMATE BARS ON LOAD FOR VISIBLE ITEMS ──
+window.addEventListener('load', () => {
+  document.querySelectorAll('.visible .rice-bar-fill[data-w]').forEach(bar => {
+    bar.style.width = bar.dataset.w + '%';
+  });
+});
+
+// ── ANIMATE COUNTER ──
+function animateValue(el, start, end, duration) {
+  let startTime = null;
+  const step = (timestamp) => {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    el.textContent = Math.floor(progress * (end - start) + start);
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ── NAV ACTIVE STATE ──
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'white' : 'rgba(255,255,255,0.5)';
+  });
+});
+</script>
+</body>
+</html>
